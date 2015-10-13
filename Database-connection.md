@@ -11,10 +11,10 @@ or specify connection options:
 ```php
 $connection = new Mva\Dbm\Connection([
 	'driver' => 'Mongo',
-        'user' => 'test',
-        'password' => 'testpass',
-        'server' => 'localhost',
-        'port' => 27017,
+	'user' => 'test',
+	'password' => 'testpass',
+	'server' => 'localhost',
+	'port' => 27017,
 	'database' => 'mva_test'
 ]);
 ```
