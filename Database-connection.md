@@ -51,15 +51,27 @@ $book = $connection->query->insert('book', [
 
 ## Updates price to 22 where title is Othello
 $updated = $connection->query->update('book', ['price' => 22], ['title' => 'Othello']);
-
-## Updates values if title is matched, creates new document otherwise
-$book = $connection->query->update('book', [
-	'author' => 'Shakespeare'
-	'title' => 'Macbeth',
-	'price' => 24,
-	'tags' => ['tragedy', 'drama']
-], ['title' => 'Macbeth'], TRUE);
 ```
-Macbeth
+## Collection selection
+```php
+## Inserts new document to the book collection
+$books = $connection->selection('book');
+
+foreach ($books as $book) {
+	echo 'title:      ' . $book['title'];
+	echo 'written by: ' . $book['author'];
+} 
+
+$book = $books->insert([
+	'author' => 'Shakespeare'
+	'title' => 'Othello',
+	'price%i' => '20',
+	'tags' => ['tragedy', 'drama']
+]);
+
+$books->where(['title' => 'Othello'])->update(['price' => 22]);
+```
+
+
 
 
