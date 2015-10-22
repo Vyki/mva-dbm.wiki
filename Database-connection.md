@@ -8,6 +8,7 @@ $connection = new Mva\Dbm\Connection([
 $connection->connect();
 ```
 ## Query API
+### Select documents
 ```php
 ## Reads all documents from the book collection where price is lower or equal to 20:
 $books = $connection->query->select('book', ['title', 'author'], ['price <= %i' => 20]);
@@ -25,6 +26,7 @@ $book2 = $books->fetch();
 ## Fetches record pairs ['author' => 'title', ...]:
 $pairs = $books->fetchPairs('author', 'title')
 ```
+
 ```php
 ## Inserts new document to the book collection
 $book = $connection->query->insert('book', [
