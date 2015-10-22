@@ -46,6 +46,8 @@ foreach ($books as $book) {
 	echo 'title:      ' . $book->title;
 	echo 'written by: ' . $book->author;
 } 
+
+$pairs = $books->where(['price <= %i' => 20])->fetchPairs('title', 'author');
 ```
 ```php
 $books = $connection->selection('book');
