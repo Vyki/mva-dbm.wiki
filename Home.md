@@ -1,5 +1,8 @@
 # Mva\Dbm - MongoDB Layer for PHP
 Mva\Dbm is a library provides a powerful layer for accessing MongoDB easily.
+The main features of this library are:
+* easier definition of conditions - you can write for example `['name' => ['roman', 'michal'], 'age >= %i' => 27]`
+
 ## Create connection instance
 ```php
 $connection = new Mva\Dbm\Connection([
