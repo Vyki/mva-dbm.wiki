@@ -23,7 +23,7 @@ $connection->connect();
 ```
 ## Queries
 ```php
-Reads all documents from the book collection where price is lower or equal to 20:
+## Reads all documents from the book collection where price is lower or equal to 20:
 $books = $connection->query->select('book', ['title', 'author'], ['price <= %i' => 20]);
 
 ## Iterates over all records:
