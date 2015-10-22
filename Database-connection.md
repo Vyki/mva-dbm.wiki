@@ -32,11 +32,11 @@ foreach ($result as $book) {
 	echo 'written by: ' . $book['author'];
 } 
 
-## fetch single record ['author' => 'title', ...]
-$first = $books->fetch();
-$second = $books->fetch();
+## fetch single record
+$book1 = $books->fetch();
+$book2 = $books->fetch();
 
-## fetch record pairs
+## fetch record pairs ['author' => 'title', ...]
 $pairs = $books->fetchPairs('author', 'title')
 ```
 
