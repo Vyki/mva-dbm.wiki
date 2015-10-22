@@ -53,12 +53,12 @@ $book = $connection->query->insert('book', [
 $updated = $connection->query->update('book', ['price' => 22], ['title' => 'Othello']);
 
 ## Updates values if title is matched, creates new document otherwise
-$book = $connection->query->update('book', ['title' => 'Macbeth'], [
+$book = $connection->query->update('book', [
 	'author' => 'Shakespeare'
 	'title' => 'Macbeth',
 	'price' => 24,
 	'tags' => ['tragedy', 'drama']
-], TRUE);
+], ['title' => 'Macbeth'], TRUE);
 ```
 Macbeth
 
