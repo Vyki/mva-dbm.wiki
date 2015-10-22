@@ -39,7 +39,6 @@ $book = $connection->query->insert('book', [
 $updated = $connection->query->update('book', ['price' => 22], ['title' => 'Othello']);
 ```
 ## Collection selection
-### Create selection
 ```php
 $books = $connection->selection('book');
 
@@ -47,6 +46,9 @@ foreach ($books as $book) {
 	echo 'title:      ' . $book->title;
 	echo 'written by: ' . $book->author;
 } 
+```
+```php
+$books = $connection->selection('book');
 
 $book = $books->insert([
 	'author' => 'Shakespeare'
@@ -54,6 +56,9 @@ $book = $books->insert([
 	'price' => 20,
 	'tags' => ['tragedy', 'drama']
 ]);
+```
+```php
+$books = $connection->selection('book');
 
 $books->where(['title' => 'Othello'])->update(['price' => 22]);
 ```
