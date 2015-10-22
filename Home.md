@@ -1,4 +1,4 @@
-# Mva\Dbm - PHP MongoDB Layer
+# Mva\Dbm - MongoDB Layer for PHP
 
 ## Create connection instance
 ```php
