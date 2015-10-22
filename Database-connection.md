@@ -7,7 +7,7 @@ $connection = new Mva\Dbm\Connection([
 ]);
 $connection->connect();
 ```
-## Queries
+## Query API
 ```php
 ## Reads all documents from the book collection where price is lower or equal to 20:
 $books = $connection->query->select('book', ['title', 'author'], ['price <= %i' => 20]);
@@ -25,7 +25,6 @@ $book2 = $books->fetch();
 ## Fetches record pairs ['author' => 'title', ...]:
 $pairs = $books->fetchPairs('author', 'title')
 ```
-## Data manipulation
 ```php
 ## Inserts new document to the book collection
 $book = $connection->query->insert('book', [
@@ -34,7 +33,8 @@ $book = $connection->query->insert('book', [
 	'price%i' => '20', ## %i modifier - price will be saved as integer
 	'tags' => ['tragedy', 'drama']
 ]);
-
+```
+```php
 ## Updates price to 22 where title is Othello
 $updated = $connection->query->update('book', ['price' => 22], ['title' => 'Othello']);
 ```
