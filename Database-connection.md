@@ -1,5 +1,4 @@
 ## Create connection instance
-You can use MongoClient instance:
 ```php
 $connection = new Mva\Dbm\Connection([
 	'driver' => 'Mongo',
