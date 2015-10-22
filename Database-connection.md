@@ -22,6 +22,7 @@ $connection = new Mva\Dbm\Connection([
 $connection->connect();
 ```
 ## Queries
+This example reads all records from the book collection where price is lower or equal to 20.
 ```php
 $books = $connection->query->select('book', ['title', 'author'], ['price <= %i' => 20]);
 
