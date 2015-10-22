@@ -42,12 +42,24 @@ $pairs = $books->fetchPairs('author', 'title')
 ## Data manipulation
 ```php
 ## Inserts new document to the book collection
-$connection->query->insert('book', [
+$book = $connection->query->insert('book', [
 	'author' => 'Shakespeare'
 	'title' => 'Othello',
-	'price%i' => '20', ## %i modifier - saves price as integer
+	'price%i' => '20', ## %i modifier - price will be saved as integer
 	'tags' => ['tragedy', 'drama']
-);
+]);
+
+## Updates price to 22 where title is Othello
+$updated = $connection->query->update('book', ['price' => 22], ['title' => 'Othello']);
+
+## Updates values if title is matched, creates new document otherwise
+$book = $connection->query->update('book', ['title' => 'Macbeth'], [
+	'author' => 'Shakespeare'
+	'title' => 'Macbeth',
+	'price' => 24,
+	'tags' => ['tragedy', 'drama']
+], TRUE);
 ```
+Macbeth
 
 
