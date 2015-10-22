@@ -1,5 +1,5 @@
 # Mva\Dbm - MongoDB Layer for PHP
-
+Mva\Dbm is a library provides a powerful layer for accessing MongoDB easily.
 ## Create connection instance
 ```php
 $connection = new Mva\Dbm\Connection([
