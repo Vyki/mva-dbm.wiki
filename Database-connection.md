@@ -22,22 +22,32 @@ $connection = new Mva\Dbm\Connection([
 $connection->connect();
 ```
 ## Queries
-This example reads records from the book collection where price is lower or equal to 20.
 ```php
+Reads all documents from the book collection where price is lower or equal to 20:
 $books = $connection->query->select('book', ['title', 'author'], ['price <= %i' => 20]);
 
-## iterate over all records
+## Iterates over all records:
 foreach ($result as $book) {
 	echo 'title:      ' . $book['title'];
 	echo 'written by: ' . $book['author'];
 } 
 
-## fetch single record
+## Fetches single record:
 $book1 = $books->fetch();
 $book2 = $books->fetch();
 
-## fetch record pairs ['author' => 'title', ...]
+## Fetches record pairs ['author' => 'title', ...]:
 $pairs = $books->fetchPairs('author', 'title')
+```
+## Data manipulation
+```php
+## Inserts new document to the book collection
+$connection->query->insert('book', [
+	'author' => 'Shakespeare'
+	'title' => 'Othello',
+	'price%i' => '20', ## %i modifier - saves price as integer
+	'tags' => ['tragedy', 'drama']
+);
 ```
 
 
