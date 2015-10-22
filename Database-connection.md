@@ -41,6 +41,11 @@ $book = $connection->query->insert('book', [
 ## Updates price to 22 where title is Othello
 $updated = $connection->query->update('book', ['price' => 22], ['title' => 'Othello']);
 ```
+**Delete existing documents**
+```php
+$updated = $connection->query->delete('book', ['author' => 'Shakespeare']);
+```
+
 ## Collection selection
 **Select documents**
 ```php
@@ -69,6 +74,12 @@ $book = $books->insert([
 $books = $connection->selection('book');
 
 $books->where(['title' => 'Othello'])->update(['price' => 22]);
+```
+**Delete existing documents**
+```php
+$books = $connection->selection('book');
+
+$books->where(['author' => 'Shakespeare'])->delete();
 ```
 
 
