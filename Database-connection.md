@@ -39,19 +39,19 @@ $book = $connection->query->insert('book', [
 $updated = $connection->query->update('book', ['price' => 22], ['title' => 'Othello']);
 ```
 ## Collection selection
+### Create selection
 ```php
-## Inserts new document to the book collection
 $books = $connection->selection('book');
 
 foreach ($books as $book) {
-	echo 'title:      ' . $book['title'];
-	echo 'written by: ' . $book['author'];
+	echo 'title:      ' . $book->title;
+	echo 'written by: ' . $book->author;
 } 
 
 $book = $books->insert([
 	'author' => 'Shakespeare'
 	'title' => 'Othello',
-	'price%i' => '20',
+	'price' => 20,
 	'tags' => ['tragedy', 'drama']
 ]);
 
