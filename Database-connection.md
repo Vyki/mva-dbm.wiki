@@ -21,4 +21,13 @@ $connection = new Mva\Dbm\Connection([
 ```php
 $connection->connect();
 ```
+## Queries
+```php
+$books = $connection->query->select('book', ['title', 'author'], ['price <= %i' => 20]);
+
+foreach ($result as $book) {
+	echo 'title:      ' . $book->title;
+	echo 'written by: ' . $book->author;
+} 
+```
 
