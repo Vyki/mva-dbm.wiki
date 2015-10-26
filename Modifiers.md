@@ -35,8 +35,19 @@ $offer = $connection->query->insert('offer', [
 	'price%f' => '4500', ## save as float
 	'rank%i' => 12.6, ## save as int
 	'dealer' => 'ABC Auto ltd',
-        'inserted%ts' => new DateTime('2000-01-01 01:02:03'), ## save as timestamp
-        'places%i[]' => ['11.2', 22, 34.6] ## save array of ints
+	'inserted%ts' => new DateTime('2000-01-01 01:02:03'), ## save as timestamp
+	'places%i[]' => ['11.2', 22, 34.6] ## save array of ints
 ]);
+
+## saved record looks like:
+
+$saved =  [
+	'type' => 'car', 
+	'price' => 4500.0,
+	'rank' => 12
+	'dealer' => 'ABC Auto ltd',
+	'inserted' => new MongoTimestamp('946684923'), ## timestamp of 2000-01-01 01:02:03
+	'places' => [11, 22, 34]
+]
 ```
 
