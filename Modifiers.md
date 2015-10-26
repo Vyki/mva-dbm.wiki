@@ -40,7 +40,6 @@ $offer = $connection->query->insert('offer', [
 ]);
 
 ## saved record looks like:
-
 $saved =  [
 	'type' => 'car', 
 	'price' => 4500.0,
