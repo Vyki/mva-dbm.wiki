@@ -21,7 +21,7 @@ $offers = $connection->query->select('offer', ['id', 'dealer'], [
 	'rank IN %i[]' => ['1', 12.4, '26.3']
 ]);
 ## condition is translated to:
-$cond = ['$and' => [
+['$and' => [
 		'type' => 'car', 
 		'price' => ['$gt' => 4500.0], 
 		'rank' => ['$in' => [1, 12, 26]
