@@ -39,8 +39,8 @@ $offer = $connection->query->insert('offer', [
 	'places%i[]' => ['11.2', 22, 34.6] ## save array of ints
 ]);
 
-## saved record looks like:
-$saved =  [
+## saved record in $offer looks like:
+[
 	'_id' => new MongoId(/*unique ID of inserted document*/)
 	'type' => 'car', 
 	'price' => 4500.0,
