@@ -28,7 +28,7 @@ $cond = ['$and' => [
 	]
 ];
 ```
-## Modifiers in data insertion
+## Modifiers in data manipulation
 ```php
 $offer = $connection->query->insert('offer', [
 	'type' => 'car', 
@@ -41,6 +41,7 @@ $offer = $connection->query->insert('offer', [
 
 ## saved record looks like:
 $saved =  [
+	'_id' => new MongoId(/*unique ID of inserted document*/)
 	'type' => 'car', 
 	'price' => 4500.0,
 	'rank' => 12
