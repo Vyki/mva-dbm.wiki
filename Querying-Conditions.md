@@ -2,7 +2,7 @@
 
 # Modifiers
 
-Mva\Dbm library defines following modifiers for data typing:
+Mva\Dbm library defines following operators which are translated to standard MongoDB operators:
 
 | Comparison operators | Mongo operator |
 |---|---|
